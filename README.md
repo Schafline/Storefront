@@ -1,6 +1,6 @@
 # Storefront
 
-[![License: MIT](https://img.shields.org/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 **An ASP.NET Core ecommerce application built in public.**
 
