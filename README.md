@@ -2,10 +2,23 @@
 
 [![License: MIT](https://img.shields.org/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-> 📖 **Official Companion Code Repository**  
-> This open-source repository contains the complete working source code and chapter-by-chapter snapshots for the 300-page eBook: **Building your first Shopping Basket: A friendly guide to C# and Razor Pages**.  
->  
-> 👉 **[Get the Building Your First Shopping Basket eBook on Amazon](https://amazon.com/dp/B0HFYXBFJ2)** — *Includes the full eBook, with all explanations, diagrams, and step‑by‑step guidance that accompany the source code in this repository.*
+**An ASP.NET Core ecommerce application built in public.**
+
+Storefront began life as the companion code repository for *Building Your First Shopping Basket*. Since publication, the project has continued to evolve through a series of articles exploring more realistic ecommerce concerns including catalogue management, data seeding, reusable UI components, order tracking, search and filtering.
+
+---
+
+## Project Vision
+
+Storefront is gradually evolving from a teaching project into a real online vintage clothing store.
+
+The catalogue experience currently being implemented is based on the following design concept:
+
+![Storefront Catalogue Vision](Docs/Images/product-catalogue.jpg)
+
+Many of the features shown above, including rich product cards, inventory metadata, category filtering, search and pagination, are currently being developed and documented on my blog:
+
+[Practical Code](https://www.practicalcode.dev/building-a-storefront-in-aspnet-core)
 
 ---
 
@@ -14,13 +27,13 @@
 * **Language:** C#
 * **Framework:** ASP.NET Core
 * **Database:** PostgreSQL / SQLite
-  SQLite is used for local development and is prefigured in the project. PostgreSQL is only required for Railway deployment (Chapter 15) and is set up in the cloud.
+  SQLite is used for local development. PostgreSQL can be used for production deployments.
 * **Authentication & Security:** Native .NET Password Hashing
 * **Deployment & Tooling:** Railway CLI for deployment, Git for version control
 
 ---
 
-## ✨ Features & What You'll Learn
+## ✨ Technical Highlights
 
 - [x] **Razor Pages UI Architecture:** Clean, server‑rendered HTML with PageModels, form handling, validation, and simple, maintainable UI flows.
 - [x] **Pragmatic Service Architecture:** Simple, clean separation of concerns using C# services, intentionally avoiding over-engineered abstractions and interfaces so the code remains easy to follow.
@@ -30,12 +43,42 @@
 
 ---
 
-## 🛒 Core Basket Functionality
+## ✨ Current Features
 - [x] **Add, update, and remove items:** Full item‑level control inside the basket.
 - [x] **Checkout via PayPal:** Secure payment processing simulation via PayPal sandbox environment.
 - [x] **Order confirmation emails:** Transactional emails via Brevo.
 - [x] **Order history and receipts:** Users can view past purchases. 
 - [x] **Product catalogue maintenance:** Admin‑level tools for creating, editing and managing products, prices, descriptions and order fulfilment.
+- [x] **Rich product catalogue modelling**
+- [x] **JSON based catalogue seeding**
+- [x] **Reusable product card components**
+- [x] **Order status tracking**
+
+---
+
+## Roadmap
+
+Planned enhancements include:
+
+* **Product search**
+* **Product filtering**
+* **Pagination**
+* **ASP.NET Identity**
+* **Google Login**
+* **Customer accounts**
+
+---
+
+## Companion Book
+
+The original version of Storefront was developed as the companion project for:
+
+**Building Your First Shopping Basket: A Friendly Guide to C# and Razor Pages**
+
+👉 **[Get the Building Your First Shopping Basket eBook on Amazon](https://amazon.com/dp/B0HFYXBFJ2)**
+
+The `chapter-15` tag represents the final version of the application as it appeared in the book.
+
 ---
 
 ## 📂 Chapter-by-Chapter Code Snapshots
@@ -63,181 +106,15 @@ If you are following along with the book, each chapter corresponds to a working 
 **Note:** The chapter‑15 tag contains the exact final code snapshot used in the book. When you clone the repository or check out the main branch, you’ll get the same final code plus additional documentation, UI screenshots, and ongoing improvements not included in the book.
 
 ---
+
 ## 🔧 Prerequisites
-**Minimum OS versions**
-* Windows 10 or later (recommended)
-* macOS 12 or later
-* Linux: Ubuntu 22.04+, Debian 12+, Fedora 39+, etc
 
-**.NET SDK 9.0**
-
-Download from https://dotnet.microsoft.com/en-us/download/dotnet/9.0
-
-The project configuration strictly requires a .NET SDK that belongs to the 9.0.1xx Feature Band (where xx represents any two digits from 00 to 99).
-
-**ASP.NET Core Runtime 8.x**
-
-Download from https://dotnet.microsoft.com/en-us/download/dotnet/8.0
-
-**Git**
-
-Download from https://git-scm.com/install/
-
-**Create a GitHub account** if you don't already have one
-
-https://github.com/join 
-
-Visit the link above and follow the sign-up process to create your free account.
-
-**Brevo Account**
-
-* Go to https://www.brevo.com/
-* Click Sign Up
-* Create a free account
-  Brevo’s free plan allows you to send up to 300 emails per day. 
-* Confirm your email address when prompted
-
-When you sign up for Brevo, the email address you use during registration is automatically added as your sender address and is verified immediately. It’s best to register using a Gmail, Hotmail, or Outlook account.
-
-Once you’re logged in, you’ll need to generate an API key. This key allows your application to send email through Brevo’s HTTP API.
-
-You need to access the SMTP & API screen; both steps differ slightly between desktop and smaller screens.
-
-**Desktop**
-* Open the account dropdown in the top navigation bar.
-This contains the name of the company/organization you entered in the Brevo registration process, earlier.
-In the case illustrated below, the dropdown is the one containing the text “Make E-Commer…”
-
-![Brevo Top Navigation: Desktop](external-ui-updates/brevo/images/brevo-top-navigation-desktop.png)
-
-* Select MY PROFILE
-* Select SMTP & API from the left-hand Settings menu that will subsequently be displayed.
-
-
-
-**Smaller Devices**
-* Click the icon circled in red below to open the account dropdown.
-
-![Brevo Top Navigation: Mobile](external-ui-updates/brevo/images/brevo-top-navigation-mobile.png)
-
-* Select MY PROFILE
-* Click the dropdown button
-  This appears at the top of the profile page and is shown below with caption set to Profile
-
-![Brevo Profile Page: Mobile](external-ui-updates/brevo/images/brevo-profile-page-mobile.png)
-
-* Select SMTP & API from the dropdown.
+* **.NET SDK 9.0.1xx**
+* **SQLite**
   
-**All Devices**
-
-Once on the SMTP&API screen, the steps are the same regardless of your device type.
-
-* Click API KEYS & MCP.
-* Click GENERATE A NEW API KEY.
-  
-![Brevo Generate API Key](external-ui-updates/brevo/images/brevo-generate-api-key.png)
-
-* Name it and click GENERATE
-* Copy the API key
-  
-  A dialog will appear: copy the API key and paste it somewhere safe; you’ll add it to your user secrets as described in the **Configuration** section.
-  **Note:** Brevo API keys are shown only once. If you lose it, you must generate a new one.
-
-
-**Paypal Account**
-
-If you do not already have an account, create one at https://www.paypal.com.  You can choose either Personal or Business but Personal is sufficient for now.
-
-**Paypal Sandbox App**
-
-* Go to https://developer.paypal.com/dashboard/ and sign in.  
-* Ensure you are in Sandbox Mode.
-* From the left-hand menu, Click Apps & Credentials and then click Create App.
-  
-  ![Create a Sandbox App](external-ui-updates/paypal/images/paypal-create-sandbox-app.png)
-
-* You will need the sandbox app's Client ID for your config (You only need the sandbox Client ID; the Client Secret is not used in this project).  Once your sandbox app is created, it will appear on the same page under Rest APIs and you can copy your Client ID by clicking the highlighted icon, below.
-  
-  ![Copy Your Sandbox App Client ID](external-ui-updates/paypal/images/paypal-copy-sandbox-app-client-id.png)
-
-## Optional Requirements ##
-
-These tools are not required to run the Storefront application.
-They are only needed if you are following the book’s development steps or deploying to Railway.
-
-**Node.js**
-
-Required only for Railway deployment (Chapter 15).
-
-**Railway cli**
-
-Required only for Railway deployment (Chapter 15).
-
-**EF Core CLI Tools**
-
-Required only if you want to run or generate migrations.
-
-   ```bash
-   dotnet tool install --global dotnet-ef --version 9.0.0
-   ```
-**ASP.NET Core code generator tool v 9.0.0**
-
-Used in Chapter 7 for scaffolding the admin pages.
-
-   ```bash
-   dotnet tool install --global dotnet-aspnet-codegenerator --version 9.0.0
-   ```
-
-The site will run without this tool. It is only required if you want to scaffold Razor Pages during development.
-
-**Visual Studio Code**
-
-Download from https://code.visualstudio.com/
-
-Recommended for following the book, but any editor (Visual Studio, Rider, Vim, etc.) will work.
-
 ---
-## 🚀 Quick Start (Local Setup)
 
-### Configuration
-
-**User Secrets**
-* Paypal Sandbox Client Id
-  
-   ```bash
-   dotnet user-secrets set "PayPal:SandboxClientId" "YOUR_SANDBOX_CLIENT_ID"
-   ```
-* Brevo API Key
-  
-   ```bash
-   dotnet user-secrets set "Email:ApiKey" "YOUR_BREVO_API_KEY"
-   ```
-
-**appsettings.Development.json**
-
-The PasswordHash value must be replaced with the hash generated by the GenerateHash page. 
-
-To access this page, check out the chapter-8 tag, run the app and access `http://localhost:PORT_NUMBER/GenerateHash`. The port number appears in the console output when you run dotnet run or dotnet watch; it typically looks like http://localhost:5243.
-
-The site will run even without this value, but admin login will not work until you replace the placeholder.
-
-**Note:** The shop.db SQLite database file is created automatically when you run the app. No manual setup is required.
-
-   ```bash
-   {
-      "ConnectionStrings": {
-         "ShopDbConnection": "Data Source=shop.db"
-      },
-      "Admin": {
-         "PasswordHash": "YOUR_GENERATED_HASH"
-      },
-      "Email": {
-         "FromName": "Storefront",
-         "From": "YOUR_REGISTERED_BREVO_EMAIL_ADDRESS"
-      }
-   }
-
-   ```
+## 🚀 Quick Start
 
 ### Installation
 
@@ -247,19 +124,49 @@ The site will run even without this value, but admin login will not work until y
    git clone https://github.com/Schafline/Storefront.git
    cd Storefront
    ```
+
+**AppSettings Config**
+   ```bash
+   {
+      "ConnectionStrings": {
+         "ShopDbConnection": "Data Source=shop.db"
+      }
+   }
+   ```
+
 **Run the App**
 
    ```bash
    dotnet restore
    ```
-This restores all project dependencies. You only need to run this once after cloning the repository (or whenever you add new NuGet packages).
 
    ```bash
    dotnet run
    ```
+The SQLite database will be created automatically on first run.
 
-   Or
+## Optional Integrations
 
-   ```bash
-   dotnet watch
-   ```
+Storefront supports optional integrations with:
+
+* PayPal Sandbox
+* Brevo
+
+Required user secrets:
+
+```bash
+dotnet user-secrets set "PayPal:SandboxClientId" "YOUR_SANDBOX_CLIENT_ID"
+
+dotnet user-secrets set "Email:ApiKey" "YOUR_BREVO_API_KEY"
+```
+AppSettings:
+```JSON
+  "Email": {
+    "FromName": "YOUR_STOREFRONT_NAME",
+    "From": "YOUR_FROM_ADDRESS"
+  }
+```
+
+---
+
+
